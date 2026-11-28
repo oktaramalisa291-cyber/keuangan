@@ -7,11 +7,13 @@ from datetime import date
 # KONEKSI DATABASE
 def koneksi():
     return mysql.connector.connect(
-        host="localhost",
-        port=3306,
-        user="root",
-        password="",
-        database="db_keuangan"
+        host=st.secrets["host"],
+        port=int(st.secrets["port"]),
+        user=st.secrets["user"],
+        password=st.secrets["password"],
+        database=st.secrets["database"],
+        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_verify_cert=True
     )
 
 
