@@ -11,7 +11,7 @@ def koneksi():
         user=st.secrets["user"],
         password=st.secrets["password"],
         database=st.secrets["database"],
-        ssl_ca=certifi.where().
+        ssl_ca=certifi.where(),
         ssl_verify_cert=True
     )
 
