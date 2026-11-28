@@ -2,6 +2,19 @@ import streamlit as st
 import mysql.connector
 import menu
 
+
+def koneksi():
+    return mysql.connector.connect(
+        host=st.secrets["host"],
+        port=int(st.secrets["port"]),
+        user=st.secrets["user"],
+        password=st.secrets["password"],
+        database=st.secrets["database"],
+        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_verify_cert=True
+    )
+
+
 if "login" not in st.session_state:
     st.session_state["login"] = False
 
@@ -21,13 +34,7 @@ if not st.session_state["login"]:
         password = st.text_input("Password", type="password")
 
         if st.button("Masuk"):
-            db = mysql.connector.connect(
-                host="localhost",
-                port=3306,
-                user="root",
-                password="",
-                database="db_keuangan"
-            )
+            db = koneksi()
             cursor = db.cursor()
 
             sql = "SELECT * FROM users WHERE username=%s AND password=%s"
@@ -56,13 +63,7 @@ if not st.session_state["login"]:
             if not nama.strip() or not username.strip() or not password.strip():
                 st.warning("Nama, username, dan password tidak boleh kosong!")
             else:
-                db = mysql.connector.connect(
-                    host="localhost",
-                    port=3306,
-                    user="root",
-                    password="",
-                    database="db_keuangan"
-                )
+                db = koneksi()
                 cursor = db.cursor()
 
                 username_bersih = username.strip()
