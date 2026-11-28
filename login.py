@@ -1,5 +1,6 @@
 import streamlit as st
 import mysql.connector
+import certifi
 import menu
 
 
@@ -10,7 +11,7 @@ def koneksi():
         user=st.secrets["user"],
         password=st.secrets["password"],
         database=st.secrets["database"],
-        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_ca=certifi.where().
         ssl_verify_cert=True
     )
 
